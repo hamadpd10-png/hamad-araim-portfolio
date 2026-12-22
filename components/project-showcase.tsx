@@ -1,12 +1,13 @@
 'use client';
 
+import MotionStudy from './motion-study';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, ArrowLeft, ArrowRight, Play, RotateCcw } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from './ui/dialog';
 
 const projects = [
-{"id": "line-drawing-robot", "title": "Line-Drawing Robot", "subtitle": "A tracked robot that draws two separate lines.", "image": "robot-1", "result": "100%", "resultLabel": "Functional test score", "role": "Solo project", "summary": "I needed the robot to move across paper without leaving a mark between strokes. The sequence called for 12 cm of travel, a 25 cm line, a 10 cm gap and a second 10 cm line.", "contribution": "I designed the chassis in SOLIDWORKS and paired a geared DC motor with a belt-driven track on each side. I used a servo and a rack and pinion to turn rotary motion into vertical travel at the marker holder.", "outcome": "The robot passed all five functional checks. I also estimated CAD $400.39 per device including parts, materials and labour.", "limitation": "Passing the sequence and hitting the target lengths are separate checks. I would measure each stroke and gap over repeated runs to quantify variation.", "images": [["robot-1", "Assembled robot with the marker carriage raised", "Solo project"], ["robot-2", "Top view of the electronics and motor layout", "Solo project"], ["robot-3", "Front view of the rack and pinion", "Solo project"], ["robot-4", "Side view of the track and drive gears", "Solo project"]]},
-{"id": "folding-bottle-opener", "title": "Folding Bottle Opener", "subtitle": "A folding lever for opening twist caps.", "image": "opener-1", "result": "14.08 N", "resultLabel": "Average applied force", "role": "Solo project", "summary": "A long handle gives the user more leverage, but takes up more room in a pocket. I wanted to keep that leverage while making the opener easier to carry.", "contribution": "I modelled a tapered socket with flexible sections and internal ribs to grip the cap. I tested the printed opener at 2 N·m and compared the force, mass and size with the class results.", "outcome": "The original 20 g prototype required 14.08 N on average, about 3.6% below the class average. I developed the folding version in CAD after those tests.", "limitation": "The hinge adds a new load path. My next test would check for play in the joint and sleeve movement under repeated torque.", "images": [["opener-1", "Folding handle and socket assembly", "Solo project"], ["opener-2", "Exploded view of the folding mechanism", "Solo project"], ["opener-3", "Folded configuration", "Solo project"], ["opener-4", "Original fixed-handle prototype in CAD", "Solo project"]]},
+{"id": "line-drawing-robot", "title": "Line-Drawing Robot", "subtitle": "A tracked robot that draws two separate lines.", "image": "robot-5", "result": "100%", "resultLabel": "Functional test score", "role": "Solo project", "summary": "I needed the robot to move across paper without leaving a mark between strokes. The sequence called for 12 cm of travel, a 25 cm line, a 10 cm gap and a second 10 cm line.", "contribution": "I designed the chassis in SOLIDWORKS and paired a geared DC motor with a belt-driven track on each side. I used a servo and a rack and pinion to turn rotary motion into vertical travel at the marker holder.", "outcome": "The robot passed all five functional checks. I also estimated CAD $400.39 per device including parts, materials and labour.", "limitation": "Passing the sequence and hitting the target lengths are separate checks. I would measure each stroke and gap over repeated runs to quantify variation.", "images": [["robot-1", "Assembled robot with the marker carriage raised", "Solo project"], ["robot-2", "Top view of the electronics and motor layout", "Solo project"], ["robot-3", "Front view of the rack and pinion", "Solo project"], ["robot-4", "Side view of the track and drive gears", "Solo project"]]},
+{"id": "folding-bottle-opener", "title": "Folding Bottle Opener", "subtitle": "A folding lever for opening twist caps.", "image": "opener-3", "result": "14.08 N", "resultLabel": "Average applied force", "role": "Solo project", "summary": "A long handle gives the user more leverage, but takes up more room in a pocket. I wanted to keep that leverage while making the opener easier to carry.", "contribution": "I modelled a tapered socket with flexible sections and internal ribs to grip the cap. I tested the printed opener at 2 N·m and compared the force, mass and size with the class results.", "outcome": "The original 20 g prototype required 14.08 N on average, about 3.6% below the class average. I developed the folding version in CAD after those tests.", "limitation": "The hinge adds a new load path. My next test would check for play in the joint and sleeve movement under repeated torque.", "images": [["opener-1", "Folding handle and socket assembly", "Solo project"], ["opener-2", "Exploded view of the folding mechanism", "Solo project"], ["opener-3", "Folded configuration", "Solo project"], ["opener-4", "Original fixed-handle prototype in CAD", "Solo project"]]},
  {id:'autofetch',title:'AutoFetch',subtitle:'Wheelchair-mounted ball launcher.',image:'p3-18',result:'21 ft',resultLabel:'Maximum recorded travel',role:'Concept exploration, test planning, and project coordination.',
   summary:'An assistive launcher designed to let a wheelchair user play fetch with less hand movement. I developed an enclosed flywheel mechanism with remote activation.',
   contribution:'I designed the launcher in Inventor, built the enclosure and tested the Arduino controls and flywheel clearances.',
@@ -21,7 +22,11 @@ const projects = [
   images:[['p1-97','Final CAD assembly','My design'],['p1-8','Object-handling test','My testing'],['p1-52','Individual CAD concept','My CAD model'],['p1-53','Customer-summary flowchart','My function planning']]}
 ] as const;
 
-function Mechanism({kind}:{kind:string}) {
+export function Mechanism({kind}:{kind:string}){
+ if(kind==='line-drawing-robot'||kind==='folding-bottle-opener')return <MotionStudy robot={kind==='line-drawing-robot'}/>
+ return <OriginalMechanism kind={kind}/>
+}
+function OriginalMechanism({kind}:{kind:string}) {
  const [opening,setOpening]=useState(65);
  const [shot,setShot]=useState(0);
  const [running,setRunning]=useState(false);
@@ -70,11 +75,11 @@ function ProjectDetails({project}:{project:typeof projects[number]}) {
  const [image,setImage]=useState(0);
  const [section,setSection]=useState<'demo'|'evidence'>('demo');
  const selected=project.images[image];
- const interactive=['autofetch','robotic-gripper'].includes(project.id);
+
  return <>
   <div className="project-popup-heading"><DialogTitle>{project.title}</DialogTitle><DialogDescription>{project.subtitle}</DialogDescription></div>
-  <div className="detail-tabs" role="group" aria-label="Project view"><button aria-pressed={section==='demo'} onClick={()=>setSection('demo')}>{interactive?'How it works':'Overview'}</button><button aria-pressed={section==='evidence'} onClick={()=>setSection('evidence')}>Project images</button></div>
-  {section==='demo'?(interactive?<Mechanism kind={project.id}/>:<div className="evidence-view"><img src={`/projects/${project.image}.webp`} alt={project.images[0][1]}/></div>):<div className="evidence-view"><img src={`/projects/${selected[0]}.webp`} alt={selected[1]}/><div className="evidence-caption"><button aria-label="Previous image" onClick={()=>setImage((image+project.images.length-1)%project.images.length)}><ArrowLeft size={18}/></button><span>{selected[1]}<small>{selected[2]} · {image+1} / {project.images.length}</small></span><button aria-label="Next image" onClick={()=>setImage((image+1)%project.images.length)}><ArrowRight size={18}/></button></div></div>}
+  <div className="detail-tabs" role="group" aria-label="Project view"><button aria-pressed={section==='demo'} onClick={()=>setSection('demo')}>How it works</button><button aria-pressed={section==='evidence'} onClick={()=>setSection('evidence')}>Project images</button></div>
+  {section==='demo'?<Mechanism kind={project.id}/>:<div className="evidence-view"><img src={`/projects/${selected[0]}.webp`} alt={selected[1]}/><div className="evidence-caption"><button aria-label="Previous image" onClick={()=>setImage((image+project.images.length-1)%project.images.length)}><ArrowLeft size={18}/></button><span>{selected[1]}<small>{selected[2]} · {image+1} / {project.images.length}</small></span><button aria-label="Next image" onClick={()=>setImage((image+1)%project.images.length)}><ArrowRight size={18}/></button></div></div>}
   <div className="project-brief"><p>{project.summary}</p><div><h3>Solo project</h3><p>{project.contribution}</p></div><div><h3>Results</h3><p>{project.outcome}</p><p className="project-limitation">{project.limitation}</p></div></div>
  <a className="text-link study-link" href={`/projects/${project.id}`}>View full project <ArrowUpRight size={16}/></a>
  </>;
@@ -83,7 +88,7 @@ function ProjectDetails({project}:{project:typeof projects[number]}) {
 export default function ProjectShowcase(){
  return <div className="showcase-grid">{projects.map(project=><Dialog key={project.id}><article className="showcase-card">
   <DialogTrigger className="showcase-open" aria-label={`Explore ${project.title}`}>
-   <div className="showcase-image"><img src={`/projects/${project.image}.webp`} alt={project.images[0][1]} loading="lazy"/><span className="explore-badge">Explore <ArrowUpRight size={16}/></span></div>
+   <div className="showcase-image"><img src={`/projects/${project.image}.webp`} alt={project.title+" CAD assembly"} loading="lazy"/><span className="explore-badge">Explore <ArrowUpRight size={16}/></span></div>
    <div className="showcase-copy"><h3>{project.title}</h3><p>{project.subtitle}</p><div className="showcase-result"><strong>{project.result}</strong><span>{project.resultLabel}<small>Solo project</small></span></div></div>
   </DialogTrigger>
  </article><DialogContent className="project-popup"><ProjectDetails project={project}/></DialogContent></Dialog>)}</div>;

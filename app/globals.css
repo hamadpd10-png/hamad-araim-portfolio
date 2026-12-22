@@ -40,5 +40,13 @@
 @media(prefers-reduced-motion:reduce){.flywheel.spinning,.demo-ball.launched{animation:none!important}.demo-ball.launched{transform:translateX(300px)}}
 
 .study-link {margin: 16px 0 24px; display:inline-flex;align-items:center;gap:6px}
-.showcase-image img[src*="robot-"] {object-fit:cover;padding:0;object-position:center 69%;filter:none}
-.showcase-image img[src*="opener-"] {background:white;filter:none}
+
+.case-motion .mechanism{max-width:880px;margin:auto}
+.study-grid{background:radial-gradient(#dedee2 .85px,transparent 1px) center/28px 28px}
+.showcase-image,.demo-cad,.gallery-image,.evidence-view,.expanded-image{background-color:#f5f5f7}
+.showcase-image img,.demo-cad img,.gallery-image img,.evidence-view img,.expanded-image{filter:grayscale(1);mix-blend-mode:multiply}
+.showcase-image img{border-radius:16px;padding:0;width:auto;max-width:88%;height:auto;max-height:82%;position:absolute;top:50%;left:50%;translate:-50% -50%}
+.showcase-image img[src*="robot-"]{filter:grayscale(1) invert(1) brightness(.81) contrast(1.25)}
+.demo-controls button:active{transform:scale(.97)}
+.demo-controls button:focus-visible,.demo-controls input:focus-visible{outline:2px solid #555;outline-offset:4px}
+@media(max-width:550px){.demo-controls{gap:10px}.demo-controls label,.demo-controls input{min-width:0}.demo-controls input{width:100%}.study-grid svg text{font-size:16px}}
