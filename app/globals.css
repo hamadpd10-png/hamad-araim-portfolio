@@ -50,3 +50,7 @@
 .demo-controls button:active{transform:scale(.97)}
 .demo-controls button:focus-visible,.demo-controls input:focus-visible{outline:2px solid #555;outline-offset:4px}
 @media(max-width:550px){.demo-controls{gap:10px}.demo-controls label,.demo-controls input{min-width:0}.demo-controls input{width:100%}.study-grid svg text{font-size:16px}}
+.certification{margin:14px 0 0;color:#515154;font-size:16px;line-height:1.5}
+.experience-item>p:last-child{line-height:1.65}
+@media(max-width:520px){.exp-meta{gap:8px;flex-wrap:wrap}.skills-grid>div{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:900px){.site-header nav{gap:clamp(6px,2vw,18px)}}
