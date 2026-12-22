@@ -3,10 +3,10 @@ import ProjectShowcase from '@/components/project-showcase';
 const experience = [
   {
     company: 'Permalution',
-    role: 'Website Review & Technical Content',
-    context: 'Riipen Level UP',
-    dates: 'Nov — Dec 2026',
-    description: 'I documented 22 findings across the live website, a prototype and a design reference. I linked technical claims and images to their sources, flagged gaps in the evidence and adapted four translated answers into English website copy.',
+    role: 'Website Redesign & Launch',
+    context: 'UX/UI & technical content',
+    dates: 'Oct — Dec 2026',
+    description: 'I worked on Permalution’s website redesign from the first audit through launch review. I documented 22 findings, including hard-to-read headings and obstacles in the contact form, and presented the redesigned site at a UX review. My questions prompted technical and leadership reviews, and I built a register that Permalution continued using to decide which claims were ready to publish.',
   },
   {
     company: 'Elite Road Supplies Co.',
@@ -36,7 +36,7 @@ export default function Home() {
  <main id="main"><section className="hero wrap"><div className="hero-copy"><h1>Hamad Araim</h1><p className="hero-intro">Mechanical Engineering & Management<br/>McMaster University</p><div className="hero-actions"><a className="button primary" href="#work">Projects <ArrowDown size={18}/></a><a className="text-link" href="https://www.linkedin.com/in/hamad-araim" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a></div></div></section>
 
  <section className="wrap section" id="work"><div className="section-heading"><h2>Projects</h2></div><ProjectShowcase/></section>
- <section className="wrap section about-section" id="about"><h2>About</h2><div><p>I study Mechanical Engineering and Management at McMaster University. I’ve worked on mechanical assemblies and HVAC installations, and helped Permalution explain its technology to website visitors.</p><p>I’m available for a full-time co-op starting May 2027.</p><div className="education-line"><div><strong>McMaster University</strong><p>Mechanical Engineering and Management · Co-op</p><p>Dean’s Honour List · GPA 9.92/12</p></div><small>Sep 2025 — Apr 2031 (expected)</small></div></div></section>
+ <section className="wrap section about-section" id="about"><h2>About</h2><div><p>I study Mechanical Engineering and Management at McMaster University. I’ve worked on mechanical assemblies and HVAC installations, and worked on Permalution’s website redesign from concept through launch review.</p><p>I’m available for a full-time co-op starting May 2027.</p><div className="education-line"><div><strong>McMaster University</strong><p>Mechanical Engineering and Management · Co-op</p><p>Dean’s Honour List · GPA 9.92/12</p></div><small>Sep 2025 — Apr 2031 (expected)</small></div></div></section>
  <section className="wrap section experience-grid" id="experience">
    <h2>Experience</h2>
    <div>{experience.map(job => (
