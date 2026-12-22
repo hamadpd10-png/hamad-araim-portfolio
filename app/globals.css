@@ -54,3 +54,12 @@
 .experience-item>p:last-child{line-height:1.65}
 @media(max-width:520px){.exp-meta{gap:8px;flex-wrap:wrap}.skills-grid>div{min-width:0;overflow-wrap:anywhere}}
 @media(max-width:900px){.site-header nav{gap:clamp(6px,2vw,18px)}}
+
+.experience-item>p:not(.company){line-height:1.65}
+.redesign-notes{margin-top:18px;max-width:650px}
+.redesign-notes summary{cursor:pointer;font-size:14px;font-weight:550;display:inline-flex;gap:12px;align-items:center}
+.redesign-notes summary::-webkit-details-marker{display:none}
+.redesign-notes summary:after{content:"+";display:grid;place-items:center;background:#eeeef0;width:22px;height:22px;border-radius:50%}
+.redesign-notes[open] summary:after{content:"−"}
+.redesign-notes h4{font-size:16px;font-weight:600;margin:22px 0 6px}
+.redesign-notes p{font-size:15px;line-height:1.65;color:#515154}
